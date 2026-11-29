@@ -49,7 +49,7 @@ Mission 1: every exercise has a clip. Mission 2: remake them all with one model
 | 24 | Standing Pancake | wrong |  | 2 | Gemini app |  |
 | 25 | Wall Deep Squat | pending |  | 0 |  |  |
 | 26 | Elevated Pigeon | wrong |  | 2 | Gemini app |  |
-| 27 | Middle Split Negatives | pending |  | 1 | Gemini app |  |
+| 27 | Middle Split Negatives | wrong |  | 2 | Gemini app |  |
 | 28 | Seated Pancake Reach | ok | yes | 1 | Gemini app |  |
 
 ## shoulders (AI 0/12 · Felipe 0/12)
