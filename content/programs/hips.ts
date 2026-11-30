@@ -138,7 +138,7 @@ export const hips: Program = {
         { n: 1, name: "Hamstring Kick", sets: 2, reps: "12 Each Side" },
         { n: 2, name: "Deep Split Squat", sets: 2, reps: "12 Each Side" },
         { n: 3, name: "Pigeon Good Morning", sets: 2, reps: "12 Each Side" },
-        { n: 4, name: "Frog Stretch", sets: 2, time: "45 Seconds" },
+        { n: 4, name: "Frog Rock", sets: 2, reps: 12 },
       ],
     },
 

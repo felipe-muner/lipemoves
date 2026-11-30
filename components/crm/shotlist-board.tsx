@@ -184,7 +184,7 @@ const SECTIONS: Section[] = [
       {
         title: "Deep Hips",
         shots: [
-          { id: "MOB-28", label: "Frog stretch", search: "frog stretch hip mobility tutorial" },
+          { id: "MOB-28", label: "Frog rock", search: "frog rock hip mobility tutorial" },
           { id: "MOB-29", label: "Pigeon pose", search: "pigeon pose hip opener tutorial" },
           { id: "MOB-30", label: "Lizard lunge", search: "lizard lunge hip mobility tutorial" },
           { id: "MOB-31", label: "Shin-box get-up", search: "shin box get up mobility tutorial" },
