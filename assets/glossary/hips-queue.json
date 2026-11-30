@@ -57,7 +57,8 @@
     "2026-11-28 19:06-19:45 run: Lunge Quad Stretch download retried, Chrome still saves nothing. Elevated Pigeon 2 tries, both wrong (final: try 1 glow on the back leg, try 2 kneeling instead of pigeon). Gemini then out of videos until 23:51. Flow not used (96 credits).",
     "2026-11-28 22:06 run: found the Lunge Quad Stretch downloads as hidden ~/Downloads/.com.google.Chrome.* files (Gemini downloads land there too, like Flow's; check with ls -la). Trimmed to 8.0 s, encoded, added to hips-clips.ts. Gemini still out of videos until 23:51, so no new clips.",
     "2026-11-29 01:06-01:20 run: Middle Split Negatives attempt 1 wrong (starts standing, steps out, hands never on floor), reworded, back to pending. Seated Pancake Reach ok, downloaded and added. Gemini then out of videos until 04:51.",
-    "2026-11-29 10:03-10:15 run: Middle Split Negatives attempt 2 wrong (final). Only Wall Deep Squat is left pending, waiting on Felipe's answer."
+    "2026-11-29 10:03-10:15 run: Middle Split Negatives attempt 2 wrong (final). Only Wall Deep Squat is left pending, waiting on Felipe's answer.",
+    "2026-11-30: Felipe removed Frog Stretch from the program (week 3 day 3 now uses Frog Rock, 2 x 12); its queue entry was deleted."
   ],
   "template": "A smooth beige 3D anatomy mannequin, male, faceless with no eyes and no mouth, visible ball joints at shoulders, elbows, wrists, knees and ankles, athletic build, wearing only black shorts, white crew socks and white sneakers. Dark gym, black rubber floor, neon green rim light from the right, nobody else in the room. {view}, static camera that never moves, entire body in frame, no tripod or camera equipment anywhere in the room. He starts already in this position: {start} He does only one movement: {motion} Exactly 3 slow repetitions, then he holds still in the starting position. He never changes position and never does any other movement. Working muscles: {glow}. They light up as glowing neon green anatomical muscle fibers drawn as a graphic overlay on top of the body and on top of the black shorts, so wherever a working muscle is under the shorts its glow shows on the shorts too, with visible fiber strands in the real shape of each muscle, brightest while the muscle works and dimmer when it rests. No red or skinless muscle anywhere: outside the green glow the body stays smooth plain beige. No cuts, no text. Portrait 9:16.",
   "clips": [
@@ -375,21 +376,6 @@
       "source": "Gemini app",
       "chat": "https://gemini.google.com/app/851ad708b7df8431",
       "note": "2026-11-27 ~19:10 wrong (attempt 1, Gemini, chat c504f79f80f051bc): 10 s, one mannequin, but he is in a half-kneeling lunge, not seated in 90/90, and the glow is on the front of the back thigh, not the glute. Reworded for the retry with the 90-90-switch wording that got the seated position (sitting on the buttocks, feet wide, both knees down to one side), front view, glow named as the right buttock. | 2026-11-27 ~19:20 wrong (attempt 2, final, Gemini, chat 851ad708b7df8431): 10 s, front view, one mannequin, but he kneels on both knees (no 90/90), and the glow is on the front of the left thigh, not the right glute. Gemini cannot do the seated 90/90 (same as 90-90-extension). Good one for Felipe to film himself."
-    },
-    {
-      "n": 22,
-      "week": 3,
-      "slug": "frog-stretch",
-      "name": "Frog Stretch",
-      "view": "Three-quarter front view",
-      "start": "frog stretch on the floor: knees spread far out to the sides, much wider than his shoulders, inner thighs low and nearly parallel to the floor, knees bent 90 degrees with the shins pointing straight back and the feet turned out, both forearms flat on the floor in front of him, hips pushed back level with the knees.",
-      "motion": "he sinks his hips a little lower and further back, pauses, then eases off slightly.",
-      "glow": "the inside of both thighs (the adductor muscles from the inner knee up to the groin), glowing on the inside of each thigh and up onto the black shorts at the groin; the front of the thighs stays plain beige",
-      "status": "wrong",
-      "attempts": 2,
-      "source": "Google Flow · Omni 1.2 Flash",
-      "chat": "https://gemini.google.com/app/426ecbc2622c2788",
-      "note": "2026-11-27 ~19:17 wrong (attempt 1, Flow Omni 1.2 Flash, 8 s): one mannequin on all fours, 3 small rocks back, but on his hands (not forearms), knees only moderately wide, the glow is on the FRONT of both thighs and stops at the shorts' edge, and at rest the thighs show red skinless muscle. Reworded for the retry: frog position spelled out (knees far out to the sides, inner thighs low to the floor, forearms down), glow named as the inside of each thigh up to the groin, thighs beige at rest. | 2026-11-28 ~04:15 wrong (attempt 2, final, Gemini, chat 426ecbc2622c2788, sent 2026-11-27 ~22:25): 10 s, one mannequin, knees now wide in a frog shape and small hip rocks, but on his hands not forearms, the glow covers the whole thigh (front and inside) and does not reach the shorts, and at rest the thighs show skinless muscle. Same red-at-rest problem in both tools."
     },
     {
       "n": 23,

@@ -91,10 +91,6 @@ export const HIPS_DETAILS: Record<string, ExerciseDetail> = {
     targets: ["Hip rotators", "Glutes"],
     cues: ["Sit in 90/90 and lean over the front shin.", "Press the front knee and ankle into the floor and hold the tension."],
   },
-  "frog-stretch": {
-    targets: ["Inner thighs"],
-    cues: ["Knees wide, shins parallel, forearms down.", "Sink the hips back and down, and breathe into the stretch."],
-  },
   "lunge-quad-stretch": {
     targets: ["Quads", "Hip flexors"],
     cues: ["Low lunge with the back knee down.", "Reach back, hold the back foot and draw the heel toward the glute."],
