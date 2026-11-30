@@ -58,7 +58,8 @@
     "2026-11-28 22:06 run: found the Lunge Quad Stretch downloads as hidden ~/Downloads/.com.google.Chrome.* files (Gemini downloads land there too, like Flow's; check with ls -la). Trimmed to 8.0 s, encoded, added to hips-clips.ts. Gemini still out of videos until 23:51, so no new clips.",
     "2026-11-29 01:06-01:20 run: Middle Split Negatives attempt 1 wrong (starts standing, steps out, hands never on floor), reworded, back to pending. Seated Pancake Reach ok, downloaded and added. Gemini then out of videos until 04:51.",
     "2026-11-29 10:03-10:15 run: Middle Split Negatives attempt 2 wrong (final). Only Wall Deep Squat is left pending, waiting on Felipe's answer.",
-    "2026-11-30: Felipe removed Frog Stretch from the program (week 3 day 3 now uses Frog Rock, 2 x 12); its queue entry was deleted."
+    "2026-11-30: Felipe removed Frog Stretch from the program (week 3 day 3 now uses Frog Rock, 2 x 12); its queue entry was deleted.",
+    "2026-11-30: Felipe replaced Middle Split Negatives (week 4 day 3) with Butterfly Stretch 2 x 60 s; its queue entry was deleted."
   ],
   "template": "A smooth beige 3D anatomy mannequin, male, faceless with no eyes and no mouth, visible ball joints at shoulders, elbows, wrists, knees and ankles, athletic build, wearing only black shorts, white crew socks and white sneakers. Dark gym, black rubber floor, neon green rim light from the right, nobody else in the room. {view}, static camera that never moves, entire body in frame, no tripod or camera equipment anywhere in the room. He starts already in this position: {start} He does only one movement: {motion} Exactly 3 slow repetitions, then he holds still in the starting position. He never changes position and never does any other movement. Working muscles: {glow}. They light up as glowing neon green anatomical muscle fibers drawn as a graphic overlay on top of the body and on top of the black shorts, so wherever a working muscle is under the shorts its glow shows on the shorts too, with visible fiber strands in the real shape of each muscle, brightest while the muscle works and dimmer when it rests. No red or skinless muscle anywhere: outside the green glow the body stays smooth plain beige. No cuts, no text. Portrait 9:16.",
   "clips": [
@@ -435,21 +436,6 @@
       "source": "Gemini app",
       "chat": "https://gemini.google.com/app/407093baaa42dac2",
       "note": "2026-11-28 19:20 attempt 1 (Gemini, original wording) wrong: 10 s, one mannequin, right shin across a wooden box, left leg back, 3 clean folds forward and back up (movement right), but the glow is on the BACK (left) thigh/hip instead of the right glute, and the box has brand-like lettering. Retry: side view from his right, glow only on the box leg, plain box. | 2026-11-28 19:40 attempt 2 (Gemini, side view from the right) wrong, final: glow now correct (right glute on the shorts, back leg beige), plain box, 3 folds, but the right leg kneels on the box with the shin pointing back (hip-flexor lean, not a pigeon with the shin across), and the head leaves the frame on each fold. Candidate for Felipe to film."
-    },
-    {
-      "n": 27,
-      "week": 4,
-      "slug": "middle-split-negatives",
-      "name": "Middle Split Negatives",
-      "view": "Front view",
-      "start": "in a very wide straddle stance, feet about twice shoulder width apart, both legs straight, torso folded forward with both palms flat on the floor between his feet, his weight on his hands. He is in this position from the very first frame.",
-      "motion": "keeping his palms flat on the floor, he slowly slides both feet a little further out to the sides so his hips sink lower toward the floor, pauses at his lowest point, then slowly slides his feet back in to the starting width.",
-      "glow": "both inner thighs (adductors), from the groin to the inner knee, glowing on the inner part of the shorts too",
-      "status": "wrong",
-      "attempts": 2,
-      "source": "Gemini app",
-      "chat": "https://gemini.google.com/app/1f62e44fcf8ea4b5",
-      "note": "2026-11-29 01:15 attempt 1 (Gemini, original wording) wrong: 10 s, one mannequin, front view, but he starts standing upright with feet together, bends and steps out into a wide stance (changes position), hands never reach the floor, about one rep, glow on the outer/lower thighs near the knees, not the inner thighs. Reworded start/motion/glow for the retry. 2026-11-29 10:10 attempt 2 (Gemini, reworded) wrong, final: 10 s, one mannequin, front view, glow now on the inner thighs, but he starts standing upright with hands on his thighs, bends forward and stands back up each rep (hands only near the floor at the bottom), so it reads as a wide-stance forward bend, not split negatives with palms on the floor. Candidate for Felipe to film."
     },
     {
       "n": 28,

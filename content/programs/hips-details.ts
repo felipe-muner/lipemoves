@@ -107,10 +107,6 @@ export const HIPS_DETAILS: Record<string, ExerciseDetail> = {
     targets: ["Outer hip", "Glutes"],
     cues: ["Front shin across a bench or box, back leg long.", "Fold forward over the shin."],
   },
-  "middle-split-negatives": {
-    targets: ["Inner thighs"],
-    cues: ["Feet wide, hands on the floor in front of you.", "Let the feet slide apart slowly, pause at your lowest point, then pull back up."],
-  },
   "seated-pancake-reach": {
     targets: ["Inner thighs", "Hamstrings"],
     cues: ["Sit with the legs wide and straight.", "Reach both arms forward, folding from the hips."],
