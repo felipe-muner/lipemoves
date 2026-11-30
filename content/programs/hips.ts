@@ -170,7 +170,7 @@ export const hips: Program = {
         { n: 1, name: "Deep Split Squat", sets: 2, reps: "12 Each Side" },
         { n: 2, name: "Elevated Pigeon", sets: 2, time: "45s Each Side" },
         { n: 3, name: "Seated Pancake Reach", sets: 2, time: "60 Seconds" },
-        { n: 4, name: "Middle Split Negatives", sets: 2, time: "45 Seconds" },
+        { n: 4, name: "Butterfly Stretch", sets: 2, time: "60 Seconds" },
       ],
     },
   ],
