@@ -1,26 +1,23 @@
-export const dynamic = "force-dynamic"
-
 import type { Metadata } from "next"
-import Link from "next/link"
-import { cookies } from "next/headers"
 import { Anton } from "next/font/google"
-import { ArrowRight, Lock, Play } from "lucide-react"
+import { ArrowRight, Play } from "lucide-react"
 import { hips } from "@/content/programs/hips"
 import type { Exercise, WorkoutDay } from "@/content/programs/hips"
 import { HIPS_CLIPS, exerciseSlug } from "@/content/programs/hips-clips"
 import { HIPS_DETAILS } from "@/content/programs/hips-details"
-import { HIPS_COOKIE, hasHipsAccess } from "@/lib/hips-access"
 import { DualClip } from "@/components/program/dual-clip"
 import { COACH_CLIPS } from "@/content/programs/coach-clips"
 import { Button } from "@/components/ui/button"
-import { unlockHips } from "./actions"
 
 // Same condensed display face as the landing page headlines.
 const anton = Anton({ subsets: ["latin"], weight: "400" })
 
+// Open Hips is free for everyone (2026-11-30). Paid extras will come as a
+// separate premium list on top of the free programs.
 export const metadata: Metadata = {
-  title: "Open Hips — your program | Lipe Moves",
-  robots: { index: false, follow: false },
+  title: "Open Hips — free 4-week hip mobility program | Lipe Moves",
+  description:
+    "Free 4-week hip mobility program by Felipe: three short sessions a week, every exercise with a video demo.",
 }
 
 const WA_FEEDBACK =
@@ -175,64 +172,7 @@ function DayBlock({ day }: { day: WorkoutDay }) {
   )
 }
 
-function Locked({ error }: { error: boolean }) {
-  return (
-    <main className="min-h-screen bg-[#0a0a0a] text-white antialiased">
-      <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-16">
-        <Lock className="h-8 w-8 text-[#39FF14]" />
-        <h1 className="mt-6 text-3xl font-extrabold uppercase leading-[0.95] tracking-tight">
-          Open Hips <span className="text-[#39FF14]">program</span>
-        </h1>
-        <p className="mt-4 text-sm leading-relaxed text-white/60">
-          This page is for people in the program. Enter the access code I sent
-          you on WhatsApp.
-        </p>
-        <form action={unlockHips} className="mt-8 flex flex-col gap-3">
-          <label htmlFor="code" className="sr-only">
-            Access code
-          </label>
-          <input
-            id="code"
-            name="code"
-            type="text"
-            required
-            autoComplete="off"
-            autoCapitalize="none"
-            spellCheck={false}
-            placeholder="Access code"
-            className="h-12 rounded-full border border-white/15 bg-white/5 px-5 text-base text-white placeholder:text-white/40 outline-none focus-visible:border-[#39FF14]"
-          />
-          <Button type="submit" variant="lime" size="pill">
-            Open my program <ArrowRight className="h-4 w-4" />
-          </Button>
-        </form>
-        {error ? (
-          <p role="alert" className="mt-4 text-sm text-red-400">
-            That code didn&apos;t work. Check it and try again, or message me.
-          </p>
-        ) : null}
-        <p className="mt-10 text-sm text-white/45">
-          Not in the program yet?{" "}
-          <Link href="/hips" className="text-[#39FF14] underline-offset-4 hover:underline">
-            See what it is
-          </Link>
-        </p>
-      </div>
-    </main>
-  )
-}
-
-export default async function HipsProgramPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ error?: string }>
-}) {
-  const [jar, params] = await Promise.all([cookies(), searchParams])
-
-  if (!hasHipsAccess(jar.get(HIPS_COOKIE)?.value)) {
-    return <Locked error={params.error === "1"} />
-  }
-
+export default function HipsProgramPage() {
   const weeks = [1, 2, 3, 4].map((week) => ({
     week,
     days: hips.days.filter((d) => d.week === week),
@@ -241,7 +181,7 @@ export default async function HipsProgramPage({
   return (
     <main className="min-h-screen bg-[#0a0a0a] text-white antialiased">
       <div className="mx-auto max-w-3xl px-5 pb-24 pt-14 sm:px-6">
-        <p className="text-xs uppercase tracking-[0.35em] text-[#39FF14]">Your program</p>
+        <p className="text-xs uppercase tracking-[0.35em] text-[#39FF14]">Free program</p>
         <h1 className="mt-4 text-4xl font-extrabold uppercase leading-[0.95] tracking-tight">
           Open Hips
         </h1>
@@ -295,7 +235,7 @@ export default async function HipsProgramPage({
         ))}
 
         <p className="mt-16 text-center text-xs text-white/30">
-          © {new Date().getFullYear()} Lipe Moves · This page is for program members. Please don&apos;t share it.
+          © {new Date().getFullYear()} Lipe Moves · Free for everyone. Share it with a friend.
         </p>
       </div>
     </main>

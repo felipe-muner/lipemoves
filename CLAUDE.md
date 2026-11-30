@@ -13,8 +13,8 @@ read this section, then `assets/glossary/CLIPS_TABLE.md`, and carry on.
 - **Body map** `/program` (`components/program/body-map.tsx`): tap a body area to
   open its program. Image: `public/programs/body-map/mannequin-front.jpg`.
 - **Open Hips** is the only program for sale: `/hips` (sales page),
-  `/hips/program` (buyer page, locked by `HIPS_ACCESS_CODES`; Felipe still has to
-  add that env var on Vercel), `/program/hips` (printable plan, public).
+  `/hips/program` (the program itself, FREE for everyone since 2026-11-30; no access
+  codes. Paid extras will be a separate premium list on top of the free programs), `/program/hips` (printable plan, public).
 - **7 draft programs** (written by Claude, Felipe has not reviewed them yet):
   shoulders, wrists, core, back, legs, knees, ankles. Content in
   `content/programs/<slug>.ts`, registry `content/programs/areas.ts`, page
@@ -65,7 +65,7 @@ by exercise slug as on `/program/shot-list`):
 - Wall Deep Squat: back against the wall, or facing it?
 - Go live with the body map and the 7 program previews (merge the
   `programs-body-map` branch into `main`).
-- Add `HIPS_ACCESS_CODES` on Vercel so buyers can unlock `/hips/program`.
+- What goes in the premium (paid) list on top of the free programs.
 
 ## Conventions
 
