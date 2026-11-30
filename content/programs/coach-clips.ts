@@ -6,7 +6,9 @@
 // when a video is ready, e.g.
 //   hips: { "pigeon-stretch": "/programs/hips/coach/pigeon-stretch.mp4" },
 export const COACH_CLIPS: Record<string, Record<string, string>> = {
-  hips: {},
+  hips: {
+    "lunge-pulse": "/programs/hips/coach/lunge-pulse.mp4",
+  },
   shoulders: {},
   wrists: {},
   core: {},
