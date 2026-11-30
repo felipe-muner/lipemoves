@@ -8,6 +8,12 @@
 export const COACH_CLIPS: Record<string, Record<string, string>> = {
   hips: {
     "lunge-pulse": "/programs/hips/coach/lunge-pulse.mp4",
+    "single-leg-rdl": "/programs/hips/coach/single-leg-rdl.mp4",
+    "pigeon-stretch": "/programs/hips/coach/pigeon-stretch.mp4",
+    "butterfly-stretch": "/programs/hips/coach/butterfly-stretch.mp4",
+    "standing-pancake-good-morning": "/programs/hips/coach/standing-pancake-good-morning.mp4",
+    "hip-flexor-lunge": "/programs/hips/coach/hip-flexor-lunge.mp4",
+    "90-90-switch": "/programs/hips/coach/90-90-switch.mp4",
   },
   shoulders: {},
   wrists: {},
