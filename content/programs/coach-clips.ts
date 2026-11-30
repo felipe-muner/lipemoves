@@ -19,6 +19,7 @@ export const COACH_CLIPS: Record<string, Record<string, string>> = {
     "frog-rock": "/programs/hips/coach/frog-rock.mp4",
     "90-90-extension": "/programs/hips/coach/90-90-extension.mp4",
     "cossack-switch": "/programs/hips/coach/cossack-switch.mp4",
+    "deep-split-squat": "/programs/hips/coach/deep-split-squat.mp4",
   },
   shoulders: {},
   wrists: {},
