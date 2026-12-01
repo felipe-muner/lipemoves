@@ -64,6 +64,25 @@ export const EBOOKS: Ebook[] = [
       },
     ],
   },
+  {
+    slug: "open-hips",
+    title: "Open Hips",
+    subtitle: "4-week hip mobility program",
+    description:
+      "12 short workouts over 4 weeks, 4 moves each. Tap any exercise photo in the PDF to watch me demo it on YouTube.",
+    cover: "/programs/hips/open-hips-cover.jpg",
+    editions: [
+      {
+        lang: "en",
+        available: true,
+        file: "/programs/hips/lipemoves-open-hips.pdf",
+        readPath: "/program/hips",
+        pages: 13,
+        sizeMb: 2,
+        publishedOn: "2026-12-01",
+      },
+    ],
+  },
 ]
 
 export function getEbook(slug: string): Ebook | undefined {

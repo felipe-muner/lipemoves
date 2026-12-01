@@ -19,12 +19,16 @@ const pillInput =
  * the shared `requestEbookDownload` action — upserts the subscriber AND sends
  * the welcome email through Resend.
  */
-export function FreeGuideForm() {
+export function FreeGuideForm({
+  slug = "move-better",
+  cta = "Get the guide",
+  downloadLabel = "Download the guide",
+}: { slug?: string; cta?: string; downloadLabel?: string } = {}) {
   const [pending, startTransition] = React.useTransition()
   const [result, setResult] = React.useState<SubscribeResult | null>(null)
 
   function onSubmit(formData: FormData) {
-    formData.set("slug", "move-better")
+    formData.set("slug", slug)
     formData.set("lang", "en")
     startTransition(async () => {
       const res = await requestEbookDownload(formData)
@@ -40,11 +44,11 @@ export function FreeGuideForm() {
           It&apos;s yours. Check your inbox.
         </p>
         <p className="mt-2 text-sm text-white/60">
-          We emailed you the guide too — grab it now below.
+          We emailed it to you too — grab it now below.
         </p>
         <Button asChild variant="lime" size="pill" className="mt-5 w-full">
           <a href={result.downloadUrl} download>
-            <Download className="h-4 w-4" /> Download the guide
+            <Download className="h-4 w-4" /> {downloadLabel}
           </a>
         </Button>
       </div>
@@ -70,7 +74,7 @@ export function FreeGuideForm() {
           className={`${pillInput} flex-1`}
         />
         <Button type="submit" variant="lime" size="pill" disabled={pending}>
-          {pending ? "Sending…" : "Get the guide"}
+          {pending ? "Sending…" : cta}
         </Button>
       </div>
       <p className="text-xs text-white/35">No spam. Unsubscribe anytime.</p>

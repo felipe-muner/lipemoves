@@ -152,6 +152,24 @@ export default function HipsOfferPage() {
           </RevealItem>
         </RevealGroup>
 
+        {/* ===== Free PDF ===== */}
+        <Reveal className="mt-16">
+          <div className="rounded-3xl border border-[#39FF14]/30 bg-[#39FF14]/[0.04] p-7">
+            <p className="text-xs uppercase tracking-[0.35em] text-[#39FF14]">Free PDF</p>
+            <h2 className="mt-3 text-2xl font-extrabold uppercase leading-tight tracking-tight">
+              Get the whole plan free
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-white/60">
+              All 12 workouts as a PDF. Tap any exercise photo to watch me demo
+              the move. Want my feedback on your form too? That&apos;s the coached
+              group above.
+            </p>
+            <div className="mt-6">
+              <FreeGuideForm slug="open-hips" cta="Send me the PDF" downloadLabel="Download Open Hips" />
+            </div>
+          </div>
+        </Reveal>
+
         {/* ===== Is this you? ===== */}
         <Reveal className="mt-20">
           <p className="text-xs uppercase tracking-[0.35em] text-white/40">Is this you?</p>

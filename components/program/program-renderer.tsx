@@ -16,7 +16,7 @@ const PROGRAM_CSS = `
 .prog-root .play { width: 34px; height: 34px; border-radius: 50%; background: var(--red); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .prog-root .play svg { width: 14px; height: 14px; fill: #fff; margin-left: 2px; }
 
-.prog-root .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm 6mm; }
+.prog-root .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 6mm; }
 
 .prog-root .card .head { display: flex; align-items: stretch; gap: 6px; margin-bottom: 6px; }
 .prog-root .card .num { background: var(--yellow); color: #000; font-weight: 800; font-size: 13pt; display: flex; align-items: center; justify-content: center; width: 46px; border-radius: 3px; }
@@ -29,13 +29,30 @@ const PROGRAM_CSS = `
 .prog-root .card .media { position: relative; width: 100%; aspect-ratio: 1 / 1; background: #3a3a3a; border-radius: 4px; overflow: hidden; display: block; }
 .prog-root .card .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .prog-root .card .media .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #666; font-size: 9pt; letter-spacing: 2px; text-transform: uppercase; }
-.prog-root .card .media .play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 54px; height: 54px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
-.prog-root .card .media .play svg { width: 22px; height: 22px; }
+.prog-root .card .media .play { position: absolute; right: 10px; bottom: 10px; width: 46px; height: 46px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+.prog-root .card .media .play svg { width: 19px; height: 19px; }
+
+.prog-root .cover { padding: 0; display: flex; flex-direction: column; }
+.prog-root .cover .hero { position: relative; height: 150mm; background-size: cover; background-position: center 8%; }
+.prog-root .cover .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,0) 55%, #0a0a0a 100%); }
+.prog-root .cover .body { padding: 0 16mm 14mm; margin-top: -18mm; position: relative; z-index: 1; color: #fff; }
+.prog-root .cover .brand { font-weight: 800; letter-spacing: 4px; font-size: 11pt; color: rgba(255,255,255,.7); }
+.prog-root .cover h1 { font-style: italic; font-weight: 900; font-size: 54pt; line-height: 1; letter-spacing: 2px; text-transform: uppercase; margin: 2mm 0 3mm; }
+.prog-root .cover .sub { color: var(--cyan); font-style: italic; font-weight: 800; font-size: 15pt; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8mm; }
+.prog-root .cover .how { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; margin-bottom: 8mm; }
+.prog-root .cover .how div { background: var(--card); border-radius: 4px; padding: 5mm; font-size: 10pt; line-height: 1.4; color: #ddd; }
+.prog-root .cover .how b { display: block; color: var(--yellow); font-size: 18pt; font-style: italic; margin-bottom: 1mm; }
+.prog-root .cover .tap { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 13pt; margin-bottom: 7mm; }
+.prog-root .cover .links { display: flex; gap: 5mm; }
+.prog-root .cover .links a { flex: 1; text-align: center; border-radius: 999px; padding: 10px 0; font-weight: 800; font-size: 11pt; letter-spacing: 2px; text-transform: uppercase; }
+.prog-root .cover .links .yt { background: var(--red); color: #fff; }
+.prog-root .cover .links .site { background: #f2f2f2; color: #111; }
 
 @media print {
   @page { size: A4; margin: 0; }
   .prog-root { background: #fff; padding: 0; gap: 0; }
-  .prog-root .page { box-shadow: none; break-after: page; }
+  .prog-root .page { box-shadow: none; break-after: page; height: 297mm; }
+  .prog-root .page:last-child { break-after: auto; }
 }
 `
 
@@ -89,17 +106,13 @@ function DayPage({ day, slug }: { day: WorkoutDay; slug: string }) {
       <div className="day-title">
         Week {day.week} Day {day.day}
       </div>
-      <div className="warmup">
-        {day.warmupYoutube ? (
+      {day.warmupYoutube ? (
+        <div className="warmup">
           <a className="pill" href={day.warmupYoutube} target="_blank" rel="noopener noreferrer">
             Warm Up <PlayIcon />
           </a>
-        ) : (
-          <span className="pill">
-            Warm Up <PlayIcon />
-          </span>
-        )}
-      </div>
+        </div>
+      ) : null}
       <div className="grid">
         {day.exercises.map((ex) => (
           <Card key={ex.n} ex={ex} slug={slug} />
@@ -109,10 +122,45 @@ function DayPage({ day, slug }: { day: WorkoutDay; slug: string }) {
   )
 }
 
+function CoverPage({ program }: { program: Program }) {
+  const c = program.cover
+  if (!c) return null
+  return (
+    <div className="page cover">
+      <div className="hero" style={{ backgroundImage: `url(${c.photo})` }} />
+      <div className="body">
+        <div className="brand">{program.brand}</div>
+        <h1>{program.title}</h1>
+        <div className="sub">{c.subtitle}</div>
+        <div className="how">
+          {c.how.map(([big, small]) => (
+            <div key={big}>
+              <b>{big}</b>
+              {small}
+            </div>
+          ))}
+        </div>
+        <div className="tap">
+          <PlayIcon /> Tap any exercise photo to watch the demo on YouTube.
+        </div>
+        <div className="links">
+          <a className="yt" href={c.youtubeChannel} target="_blank" rel="noopener noreferrer">
+            Subscribe on YouTube
+          </a>
+          <a className="site" href={c.site} target="_blank" rel="noopener noreferrer">
+            {c.site.replace(/^https?:\/\//, "")}
+          </a>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function ProgramRenderer({ program }: { program: Program }) {
   return (
     <div className="prog-root">
       <style dangerouslySetInnerHTML={{ __html: PROGRAM_CSS }} />
+      <CoverPage program={program} />
       {program.days.map((day) => (
         <DayPage key={`${day.week}-${day.day}`} day={day} slug={program.slug} />
       ))}
