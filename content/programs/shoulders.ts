@@ -6,7 +6,19 @@ import { exerciseSlug } from "./hips-clips"
 import type { ExerciseDetail } from "./hips-details"
 
 // YouTube Short per move: the PDF photo and the online card link to it.
-const YOUTUBE: Record<string, string> = {}
+const YOUTUBE: Record<string, string> = {
+  "arm-circles": "https://youtube.com/shorts/BvZ1NDJzxOU",
+  "wall-chest-stretch": "https://youtube.com/shorts/IIFu2Cq8yyI",
+  "cross-body-shoulder-stretch": "https://youtube.com/shorts/ugcqwRlOCyI",
+  "clasped-hands-chest-opener": "https://youtube.com/shorts/KOoUlC7Lh-A",
+  "neck-side-stretch": "https://youtube.com/shorts/JSC23ri-mi0",
+  "chin-tucks": "https://youtube.com/shorts/8fCjIexXHo0",
+  "scapular-push-ups": "https://youtube.com/shorts/sdprK0JGl4M",
+  "thread-the-needle": "https://youtube.com/shorts/M6xSCLaEr1g",
+  "puppy-pose": "https://youtube.com/shorts/Las2RX_-46c",
+  "prone-y-raise": "https://youtube.com/shorts/sWg84tmIxuk",
+  "elevated-puppy-pose": "https://youtube.com/shorts/tlqKCp-eOIE",
+}
 
 // Moves where the bottom-left corner of the photo is his head or hand.
 export const ANATOMY_TOP = new Set(["scapular-push-ups", "prone-y-raise"])
