@@ -81,6 +81,24 @@ export default function StartPage() {
           </div>
         </Reveal>
 
+        {/* ===== Open Shoulders (free PDF) ===== */}
+        <Reveal className="mt-6">
+          <div className="rounded-3xl border border-[#39FF14]/30 bg-[#39FF14]/[0.04] p-7">
+            <p className="text-xs uppercase tracking-[0.35em] text-[#39FF14]">Free program</p>
+            <h2 className="mt-3 text-2xl font-extrabold uppercase leading-tight tracking-tight">
+              Open your shoulders in 4 weeks
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-white/60">
+              For a stiff neck and tight shoulders. Three sessions a week of about 10 minutes, every move on video.
+            </p>
+            <Button asChild variant="lime" size="pill" className="mt-7 w-full">
+              <Link href="/shoulders">
+                Get it free <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </Reveal>
+
         {/* ===== Free guide (email capture) ===== */}
         <Reveal className="mt-6" delay={0.08}>
           <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-7">

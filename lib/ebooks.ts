@@ -83,6 +83,25 @@ export const EBOOKS: Ebook[] = [
       },
     ],
   },
+  {
+    slug: "open-shoulders",
+    title: "Open Shoulders",
+    subtitle: "4-week neck & shoulder program",
+    description:
+      "12 short workouts over 4 weeks, 4 moves each. Tap any exercise photo in the PDF to watch me demo it on YouTube.",
+    cover: "/programs/shoulders/open-shoulders-cover.jpg",
+    editions: [
+      {
+        lang: "en",
+        available: true,
+        file: "/programs/shoulders/lipemoves-open-shoulders.pdf",
+        readPath: "/program/shoulders",
+        pages: 13,
+        sizeMb: 5,
+        publishedOn: "2026-12-08",
+      },
+    ],
+  },
 ]
 
 export function getEbook(slug: string): Ebook | undefined {

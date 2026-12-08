@@ -32,6 +32,9 @@ const PROGRAM_CSS = `
 .prog-root .card .media .play { position: absolute; right: 10px; bottom: 10px; width: 46px; height: 46px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
 .prog-root .card .media .play svg { width: 19px; height: 19px; }
 
+.prog-root .card .media .anat { inset: auto auto 10px 10px; width: 30%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #0a0a0a; border-radius: 6px; }
+.prog-root .card .media .anat.top { inset: 10px auto auto 10px; }
+
 .prog-root .cover { padding: 0; display: flex; flex-direction: column; }
 .prog-root .cover .hero { position: relative; height: 150mm; background-size: cover; background-position: center 8%; }
 .prog-root .cover .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,0) 55%, #0a0a0a 100%); }
@@ -47,6 +50,7 @@ const PROGRAM_CSS = `
 .prog-root .cover .links a { flex: 1; text-align: center; border-radius: 999px; padding: 10px 0; font-weight: 800; font-size: 11pt; letter-spacing: 2px; text-transform: uppercase; }
 .prog-root .cover .links .yt { background: var(--red); color: #fff; }
 .prog-root .cover .links .site { background: #f2f2f2; color: #111; }
+.prog-root .cover .credit { margin-top: 5mm; text-align: center; font-size: 7pt; color: rgba(255,255,255,.45); }
 
 @media print {
   @page { size: A4; margin: 0; }
@@ -74,6 +78,7 @@ function Card({ ex, slug }: { ex: Exercise; slug: string }) {
       ) : (
         <span className="ph">Photo</span>
       )}
+      {ex.anatomy ? <img className={ex.anatomyTop ? "anat top" : "anat"} src={`/programs/${slug}/${ex.anatomy}`} alt="" /> : null}
       <PlayIcon />
     </>
   )
@@ -151,6 +156,7 @@ function CoverPage({ program }: { program: Program }) {
             {c.site.replace(/^https?:\/\//, "")}
           </a>
         </div>
+        {c.credit ? <div className="credit">{c.credit}</div> : null}
       </div>
     </div>
   )

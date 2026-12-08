@@ -19,7 +19,7 @@ export async function generateMetadata({
   const program = getProgram(slug)
   if (!program) return { title: "Not found" }
   const title = `${program.title} — 4-week program by Felipe Muner`
-  return { title, description: `${program.title}: a 4-week hip flexibility program.` }
+  return { title, description: `${program.title}: ${program.cover?.subtitle ?? "4-week program"}.` }
 }
 
 export default async function ProgramPage({

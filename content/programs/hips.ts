@@ -24,6 +24,9 @@ export type Exercise = {
   reps?: number | string
   time?: string
   photo?: string
+  // Muscle picture shown in the corner of the photo.
+  anatomy?: string
+  anatomyTop?: boolean // top corner instead of bottom, when he is in the way
   youtube?: string
 }
 
@@ -45,6 +48,7 @@ export type Program = {
     how: [string, string][]
     youtubeChannel: string
     site: string
+    credit?: string
   }
   days: WorkoutDay[]
 }
