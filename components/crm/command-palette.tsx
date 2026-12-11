@@ -18,6 +18,7 @@ import {
   Timer,
   Activity,
   Wallet,
+  Target,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -124,6 +125,12 @@ const NAV_GROUPS: Group[] = [
     heading: "Personal",
     items: [
       {
+        label: "Plan",
+        href: "/dashboard/plan",
+        icon: Target,
+        keywords: "today tasks goal roadmap day by day checklist numbers",
+      },
+      {
         label: "Movement",
         href: "/dashboard/personal/movement",
         icon: Activity,
@@ -180,7 +187,7 @@ export function CommandPalette() {
           <Search className="h-3.5 w-3.5" />
           Search...
         </span>
-        <kbd className="pointer-events-none ml-auto flex h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium">
+        <kbd className="pointer-events-none ml-auto hidden h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium sm:flex">
           <span className="text-xs">⌘</span>K
         </kbd>
       </Button>

@@ -5,7 +5,7 @@ export const proxy = auth((req) => {
   const { nextUrl } = req
   const isLoggedIn = !!req.auth
 
-  const protectedPaths = ["/videos", "/account"]
+  const protectedPaths = ["/videos", "/account", "/dashboard/plan"]
   const isProtected = protectedPaths.some((path) =>
     nextUrl.pathname.startsWith(path)
   )
@@ -29,5 +29,11 @@ export const proxy = auth((req) => {
 })
 
 export const config = {
-  matcher: ["/videos/:path*", "/account/:path*", "/login", "/register"],
+  matcher: [
+    "/videos/:path*",
+    "/account/:path*",
+    "/dashboard/plan",
+    "/login",
+    "/register",
+  ],
 }

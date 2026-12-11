@@ -15,6 +15,7 @@ import {
   Wallet,
   Activity,
   ChevronUp,
+  Target,
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -61,6 +62,7 @@ const NAV: NavLeaf[] = [
 ]
 
 const PERSONAL_NAV: NavLeaf[] = [
+  { href: "/dashboard/plan", label: "Plan", icon: Target },
   { href: "/dashboard/personal/movement", label: "Movement", icon: Activity },
   { href: "/dashboard/personal/expenses", label: "Expenses", icon: Wallet },
 ]

@@ -7,7 +7,12 @@ import {
   uuid,
   varchar,
   pgEnum,
+  jsonb,
+  date,
+  primaryKey,
+  uniqueIndex,
 } from "drizzle-orm/pg-core"
+import type { PlanContent } from "@/lib/plan/schema"
 
 // ─── Enums ───────────────────────────────────────────────
 export const subscriptionStatusEnum = pgEnum("subscription_status", [
@@ -264,3 +269,54 @@ export const movementEntries = pgTable("movement_entries", {
   createdAt: timestamp("created_at", { mode: "string" }).defaultNow().notNull(),
   updatedAt: timestamp("updated_at", { mode: "string" }).defaultNow().notNull(),
 })
+
+// ─── Planner (/dashboard/plan) ───────────────────────────
+// This repo is public, so a plan's content never lives in the code: it is
+// uploaded as a JSON file from the dashboard and stored here, per user.
+export const plans = pgTable("plans", {
+  userId: uuid("user_id")
+    .primaryKey()
+    .references(() => users.id, { onDelete: "cascade" }),
+  content: jsonb("content").$type<PlanContent>().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true, mode: "string" })
+    .defaultNow()
+    .notNull(),
+})
+
+/** One row per ticked item. Kept apart from the content so a new version of
+ *  the plan keeps the progress of every item whose id is unchanged. */
+export const planChecks = pgTable(
+  "plan_checks",
+  {
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    itemId: varchar("item_id", { length: 120 }).notNull(),
+    doneAt: timestamp("done_at", { withTimezone: true, mode: "string" })
+      .defaultNow()
+      .notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.itemId] })],
+)
+
+/** Weekly numbers, one row per week (Monday). */
+export const planCheckins = pgTable(
+  "plan_checkins",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    weekOf: date("week_of", { mode: "string" }).notNull(),
+    followers: integer("followers").notNull(),
+    /** Active email subscribers, counted by the server when saving. */
+    emailList: integer("email_list").notNull(),
+    /** Sales made during that week, in whole US dollars. */
+    revenueUsd: integer("revenue_usd").notNull(),
+    note: text("note"),
+    updatedAt: timestamp("updated_at", { withTimezone: true, mode: "string" })
+      .defaultNow()
+      .notNull(),
+  },
+  (t) => [uniqueIndex("plan_checkins_user_week").on(t.userId, t.weekOf)],
+)

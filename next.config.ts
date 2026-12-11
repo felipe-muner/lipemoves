@@ -32,6 +32,12 @@ const nextConfig: NextConfig = {
         destination: "/ebooks",
         permanent: true,
       },
+      // Short address for the planner (login required).
+      {
+        source: "/plan",
+        destination: "/dashboard/plan",
+        permanent: false,
+      },
     ];
   },
 };
