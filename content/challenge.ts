@@ -20,6 +20,7 @@ export const CHALLENGE: ChallengeClass[] = [
     area: "Hips",
     title: "Open your hips",
     minutes: 9,
+    youtube: "zw-KYEgwSNE",
     moves: ["Couch Stretch", "Hip Flexor Lunge", "90/90 Switches", "Lunge Pulses"],
     tip: "In the couch stretch, squeeze the glute of the back leg. You'll feel the stretch twice as much without going deeper.",
   },
