@@ -320,3 +320,16 @@ export const planCheckins = pgTable(
   },
   (t) => [uniqueIndex("plan_checkins_user_week").on(t.userId, t.weekOf)],
 )
+
+// ─── 7-day challenge ───────────────────────────────────────────
+// One row per person who joined at /challenge. The welcome email is day 1;
+// the daily cron (app/api/cron/challenge) sends the next day and bumps lastDaySent.
+export const challengeParticipants = pgTable("challenge_participants", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  subscriberId: uuid("subscriber_id")
+    .notNull()
+    .unique()
+    .references(() => emailSubscribers.id, { onDelete: "cascade" }),
+  joinedAt: timestamp("joined_at", { withTimezone: true, mode: "string" }).defaultNow().notNull(),
+  lastDaySent: integer("last_day_sent").notNull().default(1),
+})
