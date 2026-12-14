@@ -29,6 +29,7 @@ export const CHALLENGE: ChallengeClass[] = [
     area: "Hamstrings",
     title: "Long hamstrings",
     minutes: 9,
+    youtube: "2Z4BhOEwKDU",
     moves: ["Lying Hamstring Stretch", "Hamstring Lunge", "Single-Leg RDL", "Hamstring Kicks"],
     tip: "Keep your back long and fold from the hips. A rounded back stretches your spine, not your hamstrings.",
   },
