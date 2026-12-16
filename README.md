@@ -38,7 +38,7 @@ studying or sitting all day. Short, consistent practice (programs, the timer, th
 classes) plus the knowledge to keep the body an instrument of expression, not a thing you
 carry to a desk.
 
-**Status:** solo project, in production since March 2026 with paying subscribers.
+**Status:** solo project, in production since March 2026 and open to subscribers.
 Planned work is in [ROADMAP.md](./ROADMAP.md).
 
 ---
