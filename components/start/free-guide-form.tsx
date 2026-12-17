@@ -23,7 +23,8 @@ export function FreeGuideForm({
   slug = "move-better",
   cta = "Get the guide",
   downloadLabel = "Download the guide",
-}: { slug?: string; cta?: string; downloadLabel?: string } = {}) {
+  variant = "lime",
+}: { slug?: string; cta?: string; downloadLabel?: string; variant?: "lime" | "cta" } = {}) {
   const [pending, startTransition] = React.useTransition()
   const [result, setResult] = React.useState<SubscribeResult | null>(null)
 
@@ -46,7 +47,7 @@ export function FreeGuideForm({
         <p className="mt-2 text-sm text-white/60">
           We emailed it to you too — grab it now below.
         </p>
-        <Button asChild variant="lime" size="pill" className="mt-5 w-full">
+        <Button asChild variant={variant} size="pill" className="mt-5 w-full">
           <a href={result.downloadUrl} download>
             <Download className="h-4 w-4" /> {downloadLabel}
           </a>
@@ -73,11 +74,11 @@ export function FreeGuideForm({
           autoComplete="email"
           className={`${pillInput} flex-1`}
         />
-        <Button type="submit" variant="lime" size="pill" disabled={pending}>
+        <Button type="submit" variant={variant} size="pill" disabled={pending}>
           {pending ? "Sending…" : cta}
         </Button>
       </div>
-      <p className="text-xs text-white/35">No spam. Unsubscribe anytime.</p>
+      <p className="text-xs text-white/60">No spam. Unsubscribe anytime.</p>
     </form>
   )
 }

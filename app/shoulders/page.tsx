@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react"
 import heroImg from "@/public/programs/shoulders/landing.jpg"
 import { Reveal, RevealGroup, RevealItem } from "@/components/landing/Reveal"
 import { FreeGuideForm } from "@/components/start/free-guide-form"
+import { PageShell } from "@/components/home/page-shell"
 import { Button } from "@/components/ui/button"
 import { ANATOMY_TOP, shoulders, SHOULDERS_DETAILS } from "@/content/programs/shoulders"
 import { exerciseSlug } from "@/content/programs/hips-clips"
@@ -53,7 +54,8 @@ const MOVES = Array.from(new Set(shoulders.days.flatMap((d) => d.exercises.map((
 
 export default function ShouldersPage() {
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-white antialiased">
+    <PageShell>
+    <main className="lm-dark min-h-screen text-white antialiased">
       <div className="mx-auto max-w-2xl px-6 pb-24 pt-16 sm:pt-24">
         <RevealGroup className="flex flex-col items-center text-center">
           <RevealItem>
@@ -88,7 +90,7 @@ export default function ShouldersPage() {
                 All 12 workouts. Every move shows the muscles it works, and you can tap its photo to watch me do it.
               </p>
               <div className="mt-6">
-                <FreeGuideForm slug="open-shoulders" cta="Send me the PDF" downloadLabel="Download Open Shoulders" />
+                <FreeGuideForm slug="open-shoulders" cta="Send me the PDF" downloadLabel="Download Open Shoulders" variant="cta" />
               </div>
             </div>
           </div>
@@ -186,9 +188,9 @@ export default function ShouldersPage() {
           </Link>
         </Reveal>
 
-        <p className="mt-12 text-center text-xs text-white/40">© {new Date().getFullYear()} Lipe Moves</p>
-        <p className="mt-2 text-center text-[11px] text-white/40">{shoulders.cover?.credit}</p>
+        <p className="mt-12 text-center text-[11px] text-white/60">{shoulders.cover?.credit}</p>
       </div>
     </main>
+    </PageShell>
   )
 }

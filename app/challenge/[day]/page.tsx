@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight } from "lucide-react"
+import { PageShell } from "@/components/home/page-shell"
 import { CHALLENGE, getChallengeDay } from "@/content/challenge"
 
 type Params = { day: string }
@@ -27,7 +28,8 @@ export default async function ChallengeDayPage({ params }: { params: Promise<Par
   const next = getChallengeDay(c.day + 1)
 
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-white antialiased">
+    <PageShell>
+    <main className="lm-dark min-h-screen text-white antialiased">
       <div className="mx-auto max-w-md px-6 pb-24 pt-10">
         <Link href="/challenge" className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white">
           <ArrowLeft className="h-4 w-4" /> 7-day mobility challenge
@@ -107,5 +109,6 @@ export default async function ChallengeDayPage({ params }: { params: Promise<Par
         </p>
       </div>
     </main>
+    </PageShell>
   )
 }

@@ -21,6 +21,8 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         // LipeMoves landing brand pills (used with size="pill*")
         lime: "rounded-full bg-[#39FF14] font-semibold text-black hover:scale-[1.03]",
+        // The page's one main action (see components/home/home.css for the why)
+        cta: "rounded-full bg-[#ff5a1f] font-semibold text-[#1f2423] hover:bg-[#ff7342]",
         glass:
           "rounded-full border border-white/20 font-medium text-white hover:bg-white/10",
         white: "rounded-full bg-white font-semibold text-black hover:scale-[1.02]",

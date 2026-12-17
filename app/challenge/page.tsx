@@ -1,10 +1,9 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
 import heroImg from "@/public/challenge/hero.jpg"
-import { Reveal, RevealGroup, RevealItem } from "@/components/landing/Reveal"
-import { ChallengeJoinForm } from "@/components/challenge/join-form"
+import { JoinPanelForm } from "@/components/home/join-panel-form"
+import { PageShell } from "@/components/home/page-shell"
 import { CHALLENGE } from "@/content/challenge"
 
 export const metadata: Metadata = {
@@ -43,103 +42,97 @@ const FAQ = [
 
 export default function ChallengePage() {
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-white antialiased">
-      <div className="mx-auto max-w-2xl px-6 pb-24 pt-16 sm:pt-24">
-        <RevealGroup className="flex flex-col items-center text-center">
-          <RevealItem>
-            <p className="text-sm font-semibold text-[#39FF14]">Free · 7 days · 10 minutes a day</p>
-          </RevealItem>
-          <RevealItem>
-            <h1 className="mt-4 text-balance text-4xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-6xl">
-              7-day mobility <span className="text-[#39FF14]">challenge.</span>
-            </h1>
-          </RevealItem>
-          <RevealItem>
-            <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-white/70">
-              One follow-along class a day. Hips, hamstrings, spine, ankles, shoulders, strength at the end of your range,
-              then the full flow. No equipment.
-            </p>
-          </RevealItem>
-        </RevealGroup>
-
-        <Reveal className="mt-10">
-          <div className="overflow-hidden rounded-3xl border border-[#39FF14]/30">
-            <Image
-              src={heroImg}
-              alt="Felipe in a couch stretch against a wooden post, one knee down, arm reaching overhead"
-              placeholder="blur"
-              priority
-              sizes="(max-width: 672px) 100vw, 624px"
-              className="h-auto w-full"
-            />
-            <div className="bg-[#39FF14]/[0.04] p-7">
-              <h2 className="text-2xl font-extrabold uppercase leading-tight tracking-tight">Join free</h2>
-              <p className="mt-3 text-sm leading-relaxed text-white/70">
-                Day 1 comes to your inbox right away, then one class every morning.
+    <PageShell>
+      <main id="main">
+        <section className="l-panel m-surface-2 pg-head">
+          <div className="pg-grid">
+            <div className="pg-copy">
+              <h1 className="m-text-2 pg-title" data-8b-motion="stretch">
+                7-day mobility
+                <br />
+                challenge
+              </h1>
+              <p className="m-text-5 pg-lead">
+                Free. One follow-along class a day, about 10 minutes: hips, hamstrings, spine, ankles, shoulders, strength, then
+                the full flow.
               </p>
-              <div className="mt-6">
-                <ChallengeJoinForm />
-              </div>
+              <JoinPanelForm />
+            </div>
+            <figure className="pg-photo">
+              <Image
+                src={heroImg}
+                alt="Felipe in a couch stretch against a wooden post, one knee down, arm reaching overhead"
+                placeholder="blur"
+                priority
+                sizes="(max-width: 900px) 92vw, 44vw"
+              />
+            </figure>
+          </div>
+        </section>
+
+        <section className="l-panel m-surface-3">
+          <div className="m-notch">
+            <h2 className="m-text-2" data-8b-motion="stretch">
+              The 7 days
+            </h2>
+          </div>
+          <ol className="pg-days l-panel__body">
+            {CHALLENGE.map((c) => (
+              <li key={c.day}>
+                <span className="m-text-4">Day {c.day}</span>
+                <h3 className="m-text-3">{c.youtube ? <Link href={`/challenge/${c.day}`}>{c.area}</Link> : c.area}</h3>
+                <p className="m-text">{c.moves.join(", ")}</p>
+                <span className={c.youtube ? "m-badge is-live" : "m-badge"}>{c.youtube ? "Play" : `${c.minutes} min`}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="l-panel m-surface-4">
+          <div className="m-notch">
+            <h2 className="m-text-2" data-8b-motion="stretch">
+              How it works
+            </h2>
+          </div>
+          <ol className="pg-steps l-panel__body">
+            {HOW.map((step) => (
+              <li key={step}>
+                <p className="m-text-5">{step}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="faq" className="l-panel m-surface-4 pg-faq">
+          <div className="m-notch">
+            <h2 className="m-text-2" data-8b-motion="stretch">
+              Questions
+            </h2>
+          </div>
+          <div className="fq-grid l-panel__body">
+            <div className="fq-list">
+              {FAQ.map((item) => (
+                <details key={item.q}>
+                  <summary className="m-text-3">{item.q}</summary>
+                  <p className="m-text">{item.a}</p>
+                </details>
+              ))}
             </div>
           </div>
-        </Reveal>
+        </section>
 
-        <Reveal className="mt-20">
-          <h2 className="text-2xl font-extrabold uppercase leading-tight tracking-tight sm:text-3xl">How it works</h2>
-          <ol className="mt-6 space-y-4">
-            {HOW.map((h, i) => (
-              <li key={h} className="flex items-start gap-4 text-white/80">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#39FF14] text-sm font-bold text-black">
-                  {i + 1}
-                </span>
-                {h}
-              </li>
-            ))}
-          </ol>
-        </Reveal>
-
-        <Reveal className="mt-20">
-          <h2 className="text-2xl font-extrabold uppercase leading-tight tracking-tight sm:text-3xl">The 7 days</h2>
-          <ol className="mt-6 divide-y divide-white/10 border-y border-white/10">
-            {CHALLENGE.map((c) => (
-              <li key={c.day} className="flex gap-5 py-5">
-                <span className="w-14 shrink-0 text-sm font-semibold text-[#39FF14]">Day {c.day}</span>
-                <div>
-                  <h3 className="font-extrabold uppercase tracking-tight">{c.area}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-white/65">{c.moves.join(" · ")}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
-
-        <Reveal className="mt-20">
-          <h2 className="text-2xl font-extrabold uppercase leading-tight tracking-tight sm:text-3xl">Questions</h2>
-          <dl className="mt-6 space-y-7">
-            {FAQ.map((item) => (
-              <div key={item.q}>
-                <dt className="font-semibold text-white">{item.q}</dt>
-                <dd className="mt-2 text-sm leading-relaxed text-white/65">{item.a}</dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
-
-        <Reveal className="mt-20">
-          <Link
-            href="/program"
-            className="flex items-center justify-between gap-4 rounded-3xl border border-white/10 p-7 transition-colors hover:border-[#39FF14]/50"
-          >
-            <span>
-              <span className="block text-xl font-extrabold uppercase tracking-tight">Want more after day 7?</span>
-              <span className="mt-1 block text-sm text-white/65">My free programs for hips and shoulders.</span>
-            </span>
-            <ArrowRight className="h-5 w-5 shrink-0 text-[#39FF14]" />
-          </Link>
-        </Reveal>
-
-        <p className="mt-12 text-center text-xs text-white/40">© {new Date().getFullYear()} Lipe Moves</p>
-      </div>
-    </main>
+        <section className="l-panel m-surface pg-head">
+          <div className="pg-more">
+            <div className="pg-copy">
+              <h2 className="m-text-3">Want more after day 7?</h2>
+              <p className="m-text">My free 4-week programs for hips and shoulders.</p>
+            </div>
+            <Link className="m-btn" href="/program">
+              <span className="m-btn__label">See the programs</span>
+            </Link>
+          </div>
+        </section>
+      </main>
+    </PageShell>
   )
 }

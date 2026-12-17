@@ -4,6 +4,7 @@ import { ArrowRight, Check } from "lucide-react"
 import coachImg from "@/public/ebooks/photos/GAB00148.jpg"
 import { Reveal, RevealGroup, RevealItem } from "@/components/landing/Reveal"
 import { FreeGuideForm } from "@/components/start/free-guide-form"
+import { PageShell } from "@/components/home/page-shell"
 import { Button } from "@/components/ui/button"
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -99,7 +100,7 @@ const FAQ = [
 function PrimaryCta({ className }: { className?: string }) {
   return (
     <div className={className}>
-      <Button asChild variant="lime" size="pill">
+      <Button asChild variant="cta" size="pill">
         <a href={WA_HIPS} target="_blank" rel="noopener noreferrer">
           Get a spot on WhatsApp <ArrowRight className="h-4 w-4" />
         </a>
@@ -112,7 +113,8 @@ export default function HipsOfferPage() {
   const founding = OFFER.foundingSpotsLeft > 0
 
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-white antialiased">
+    <PageShell>
+    <main className="lm-dark min-h-screen text-white antialiased">
       <div className="mx-auto max-w-2xl px-6 pb-24 pt-16 sm:pt-24">
         {/* ===== Hero ===== */}
         <RevealGroup className="flex flex-col items-center text-center">
@@ -136,7 +138,7 @@ export default function HipsOfferPage() {
             <PrimaryCta className="mt-8" />
           </RevealItem>
           <RevealItem>
-            <p className="mt-4 text-sm text-white/45">
+            <p className="mt-4 text-sm text-white/60">
               {founding ? (
                 <>
                   First group: <span className="text-white">${OFFER.foundingPrice}</span>{" "}
@@ -154,7 +156,7 @@ export default function HipsOfferPage() {
 
         {/* ===== Free PDF ===== */}
         <Reveal className="mt-16">
-          <div className="rounded-3xl border border-[#39FF14]/30 bg-[#39FF14]/[0.04] p-7">
+          <div id="pdf" className="rounded-3xl border border-[#39FF14]/30 bg-[#39FF14]/[0.04] p-7">
             <p className="text-xs uppercase tracking-[0.35em] text-[#39FF14]">Free PDF</p>
             <h2 className="mt-3 text-2xl font-extrabold uppercase leading-tight tracking-tight">
               Get the whole plan free
@@ -329,11 +331,8 @@ export default function HipsOfferPage() {
             </div>
           </div>
         </Reveal>
-
-        <p className="mt-12 text-center text-xs text-white/30">
-          © {new Date().getFullYear()} Lipe Moves
-        </p>
       </div>
     </main>
+    </PageShell>
   )
 }

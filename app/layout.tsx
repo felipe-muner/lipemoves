@@ -13,13 +13,13 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lipemoves.com"),
-  title: "Lipe Moves \u2014 Yoga, Movement & Breathwork",
+  title: "Lipe Moves | Free mobility classes and programs",
   description:
-    "A video platform for yoga, mobility, acrobatics and breathwork. Subscribe and practice anywhere, anytime.",
+    "Free follow-along mobility classes and 4-week programs with Felipe Muner. About 10 minutes, no equipment.",
   openGraph: {
-    title: "Lipe Moves \u2014 Yoga, Movement & Breathwork",
+    title: "Lipe Moves | Free mobility classes and programs",
     description:
-      "Yoga, mobility, acrobatics and breathwork videos to practice at your own pace.",
+      "A free 7-day mobility challenge, 4-week programs for hips and shoulders, and 100 squats a day for 100 days.",
     type: "website",
     locale: "en_US",
     images: [{ url: "/og/home.jpg", width: 1200, height: 630 }],

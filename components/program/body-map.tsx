@@ -174,7 +174,7 @@ export function BodyMap() {
                     {/* soft neon glow */}
                     <ellipse
                       {...s}
-                      fill="#39ff88"
+                      fill="#39ff14"
                       filter="url(#glow)"
                       style={{ mixBlendMode: "screen" }}
                       className={
@@ -221,14 +221,14 @@ export function BodyMap() {
                 className={[
                   "rounded-full border px-4 py-2 text-sm transition-colors",
                   selected === a.id
-                    ? "border-[#39ff88] bg-[#39ff88]/15 text-white"
+                    ? "border-[#39ff14] bg-[#39ff14]/15 text-white"
                     : a.ready
-                      ? "border-[#39ff88]/60 text-white hover:bg-[#39ff88]/10"
+                      ? "border-[#39ff14]/60 text-white hover:bg-[#39ff14]/10"
                       : "border-white/15 text-white/70 hover:border-white/40 hover:text-white",
                 ].join(" ")}
               >
                 {a.label}
-                {a.ready ? <span className="ml-2 text-[#39ff88]">●</span> : null}
+                {a.ready ? <span className="ml-2 text-[#39ff14]">●</span> : null}
               </button>
             </li>
           ))}
@@ -242,12 +242,12 @@ function AreaCard({ area }: { area: Area }) {
   if (area.ready) {
     return (
       <div>
-        <div className="text-xs tracking-widest text-[#39ff88]">{area.label.toUpperCase()} · FREE PROGRAM</div>
+        <div className="text-xs tracking-widest text-[#39ff14]">{area.label.toUpperCase()} · FREE PROGRAM</div>
         <h2 className="mt-2 text-2xl font-semibold text-white">{area.program}</h2>
         <p className="mt-2 text-white/70">{area.blurb}</p>
         <Link
           href={area.href}
-          className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#39ff88] px-5 py-3 font-semibold text-black transition hover:bg-[#5cff9f]"
+          className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#ff5a1f] px-6 py-3 font-semibold text-[#1f2423] transition hover:bg-[#ff7342]"
         >
           See the program <ArrowRight className="h-4 w-4" />
         </Link>
