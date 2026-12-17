@@ -38,6 +38,7 @@ export const CHALLENGE: ChallengeClass[] = [
     area: "Spine",
     title: "A spine that turns and bends",
     minutes: 9,
+    youtube: "_94mnbMiBAU",
     moves: ["Thread the Needle", "Puppy Pose", "Standing Side Bend", "Standing Backbend"],
     tip: "Breathe out as you turn or bend. Your ribs move more when your breath goes out.",
   },
