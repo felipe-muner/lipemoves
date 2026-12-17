@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { Outfit } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
+import { GoogleAnalytics } from "@/components/google-analytics"
 import { Providers } from "@/components/providers"
 
 
@@ -65,6 +66,7 @@ export default function RootLayout({
           {children}
         </Providers>
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   )
